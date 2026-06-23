@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Chain — the chain that carries the world</title>
+<meta name="description" content="Atlas Chain is a friendly, lightweight blockchain built to hold up global value — one block at a time.">
+<style>
+  :root {
+    --ink: #1b2240;
+    --muted: #5c6688;
+    --line: #e7ebf7;
+    --card: #ffffff;
+    --brand1: #5a7bff;
+    --brand2: #8a63d2;
+    --green: #2f9e63;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    line-height: 1.6;
+    background:
+      radial-gradient(900px 500px at 50% -8%, #eaf0ff 0%, rgba(234,240,255,0) 60%),
+      linear-gradient(180deg, #f6f8ff 0%, #fdeef4 100%);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 28px 22px 60px; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .2px; }
+  .brand .mark {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--brand1), var(--brand2));
+    display: grid; place-items: center; color: #fff; font-size: 16px;
+  }
+  nav a { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 20px; }
+  nav a:hover { color: var(--ink); }
+  .nav-links { display: flex; align-items: center; }
+
+  .hero { text-align: center; padding: 26px 0 10px; }
+  .stage { position: relative; display: inline-block; margin: 6px auto 4px; }
+  .stage::before {
+    content: ""; position: absolute; inset: 14% 6% 18% 6%;
+    background: radial-gradient(closest-side, rgba(122,143,255,.25), rgba(122,143,255,0) 70%);
+    z-index: 0;
+  }
+  .stage svg { position: relative; z-index: 1; width: min(82vw, 360px); height: auto; }
+
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .4px;
+    color: var(--brand2); background: #efe9ff; border: 1px solid #e2d7ff;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(34px, 6vw, 54px); margin: 6px 0 10px; line-height: 1.08; letter-spacing: -.5px;
+    background: linear-gradient(120deg, var(--brand1), var(--brand2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { max-width: 560px; margin: 0 auto 26px; color: var(--muted); font-size: clamp(16px, 2.4vw, 19px); }
+
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600;
+    padding: 12px 22px; border-radius: 12px; text-decoration: none; border: 1px solid transparent; }
+  .btn-primary { color: #fff; background: linear-gradient(135deg, var(--brand1), var(--brand2)); box-shadow: 0 8px 22px rgba(106,99,210,.28); }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-ghost { color: var(--ink); background: #fff; border-color: var(--line); }
+  .btn-ghost:hover { border-color: #cfd6ee; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 54px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px;
+    box-shadow: 0 6px 18px rgba(27,34,64,.04); }
+  .card .ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+    background: #eef2ff; color: var(--brand1); margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 680px) {
+    .features { grid-template-columns: 1fr; }
+    .nav-links a:not(:last-child) { display: none; }
+  }
+
+  @keyframes spin { from { transform: translateX(0); } to { transform: translateX(-128px); } }
+  @keyframes wobble { 0%,100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+  @keyframes blink { 0%,90%,100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+  @keyframes glow { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+  @keyframes twinkle { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+  @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  @keyframes charge { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+  #bot { transform-box: view-box; transform-origin: 340px 410px; animation: wobble 3.6s ease-in-out infinite; }
+  .spin1 { animation: spin 16s linear infinite; }
+  .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s ease-in-out infinite; }
+  .ant { animation: glow 1.6s ease-in-out infinite; }
+  .star { animation: twinkle 3s ease-in-out infinite; }
+  .batt { transform-box: fill-box; transform-origin: center; animation: beat 1.6s ease-in-out infinite; }
+  .bar { animation: charge 1.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="brand"><span class="mark">A</span> Atlas Chain</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#">Docs</a>
+      <a href="#">GitHub</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="stage">
+      <svg viewBox="0 0 680 450" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>Atlas Chain mascot: a small robot balancing a spinning Earth on its head</title>
+      <desc>A pastel-blue robot smiles while balancing a rotating blue and green Earth nestled into the dip of its head, with a charging battery on its chest.</desc>
+      <defs><clipPath id="earthclip"><circle cx="340" cy="190" r="61"/></clipPath></defs>
+
+      <g fill="#f3b94c" opacity="0.85">
+        <circle class="star" cx="250" cy="150" r="2.4" style="animation-delay:0s"/>
+        <circle class="star" cx="436" cy="150" r="2" style="animation-delay:1.1s"/>
+        <circle class="star" cx="415" cy="95" r="1.8" style="animation-delay:.6s"/>
+        <circle class="star" cx="264" cy="96" r="2.2" style="animation-delay:1.7s"/>
+        <circle class="star" cx="455" cy="225" r="1.6" style="animation-delay:.9s"/>
+        <circle class="star" cx="226" cy="225" r="1.7" style="animation-delay:2.2s"/>
+      </g>
+
+      <ellipse cx="340" cy="416" rx="72" ry="10" fill="#000000" opacity="0.10"/>
+
+      <g id="bot">
+        <circle cx="340" cy="190" r="64" fill="#2f74c0"/>
+        <g clip-path="url(#earthclip)">
+          <circle cx="340" cy="190" r="61" fill="#2f74c0"/>
+          <g class="spin1">
+            <g>
+              <path d="M300,156 C320,150 334,162 330,182 C326,204 304,210 292,196 C282,184 286,162 300,156 Z" fill="#3aa85f"/>
+              <path d="M356,146 C378,146 388,164 380,178 C372,192 352,188 346,174 C341,162 344,148 356,146 Z" fill="#46b56a"/>
+              <path d="M306,206 C320,202 330,212 324,224 C318,236 302,234 296,222 C292,214 296,210 306,206 Z" fill="#3aa85f"/>
+            </g>
+            <g transform="translate(128,0)">
+              <path d="M300,156 C320,150 334,162 330,182 C326,204 304,210 292,196 C282,184 286,162 300,156 Z" fill="#3aa85f"/>
+              <path d="M356,146 C378,146 388,164 380,178 C372,192 352,188 346,174 C341,162 344,148 356,146 Z" fill="#46b56a"/>
+              <path d="M306,206 C320,202 330,212 324,224 C318,236 302,234 296,222 C292,214 296,210 306,206 Z" fill="#3aa85f"/>
+            </g>
+          </g>
+          <ellipse cx="314" cy="160" rx="40" ry="26" fill="#ffffff" opacity="0.14"/>
+        </g>
+        <circle cx="340" cy="190" r="64" fill="none" stroke="#1d3f6b" stroke-width="2"/>
+
+        <line class="ant" x1="282" y1="210" x2="272" y2="190" stroke="#9bb4d6" stroke-width="3" stroke-linecap="round"/>
+        <line class="ant" x1="398" y1="210" x2="408" y2="190" stroke="#9bb4d6" stroke-width="3" stroke-linecap="round"/>
+        <circle class="ant" cx="271" cy="187" r="5" fill="#ff8fb0"/>
+        <circle class="ant" cx="409" cy="187" r="5" fill="#ff8fb0" style="animation-delay:.8s"/>
+
+        <path d="M294,338 Q272,330 258,316" fill="none" stroke="#c2d4f0" stroke-width="16" stroke-linecap="round"/>
+        <path d="M386,338 Q408,330 422,316" fill="none" stroke="#c2d4f0" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="258" cy="316" r="10" fill="#c2d4f0" stroke="#9bb4d6" stroke-width="2"/>
+        <circle cx="422" cy="316" r="10" fill="#c2d4f0" stroke="#9bb4d6" stroke-width="2"/>
+
+        <path d="M270,206 C292,250 388,250 410,206 L410,300 Q410,316 394,316 L286,316 Q270,316 270,300 Z" fill="#cfe0f5" stroke="#9bb4d6" stroke-width="2"/>
+
+        <rect x="292" y="314" width="96" height="86" rx="22" fill="#c2d4f0" stroke="#9bb4d6" stroke-width="2"/>
+        <ellipse cx="318" cy="404" rx="16" ry="9" fill="#9bb4d6"/>
+        <ellipse cx="362" cy="404" rx="16" ry="9" fill="#9bb4d6"/>
+        <rect x="316" y="336" width="48" height="44" rx="12" fill="#aebfe0"/>
+        <g class="batt">
+          <rect x="324" y="349" width="30" height="18" rx="3" fill="#eef3fb" stroke="#5d6b86" stroke-width="2"/>
+          <rect x="354" y="354" width="4" height="8" rx="1.5" fill="#5d6b86"/>
+          <rect class="bar" x="328" y="352" width="5" height="12" rx="1.5" fill="#4cae5e" style="animation-delay:0s"/>
+          <rect class="bar" x="336" y="352" width="5" height="12" rx="1.5" fill="#4cae5e" style="animation-delay:.27s"/>
+          <rect class="bar" x="344" y="352" width="5" height="12" rx="1.5" fill="#4cae5e" style="animation-delay:.54s"/>
+        </g>
+
+        <ellipse cx="307" cy="286" rx="6" ry="4" fill="#ff9ec2" opacity="0.6"/>
+        <ellipse cx="373" cy="286" rx="6" ry="4" fill="#ff9ec2" opacity="0.6"/>
+        <g class="eye"><circle cx="320" cy="272" r="11" fill="#2c3e50"/><circle cx="323" cy="269" r="3.2" fill="#ffffff"/></g>
+        <g class="eye" style="animation-delay:.15s"><circle cx="360" cy="272" r="11" fill="#2c3e50"/><circle cx="363" cy="269" r="3.2" fill="#ffffff"/></g>
+        <path d="M320,288 Q340,306 360,288" fill="none" stroke="#2c3e50" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      </svg>
+    </div>
+
+    <div class="eyebrow">Welcome to the testnet</div>
+    <h1>Atlas Chain</h1>
+    <p class="lede">The chain that carries the world. A friendly, lightweight blockchain built to hold up global value — one block at a time.</p>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="#">Get started</a>
+      <a class="btn btn-ghost" href="#">Read the docs</a>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="card">
+      <div class="ico">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3z"/></svg>
+      </div>
+      <h3>Atlas consensus</h3>
+      <p>A resilient proof-of-stake core that keeps the network steady, even under heavy load.</p>
+    </div>
+    <div class="card">
+      <div class="ico">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C12 4 5 9 4 18l2 2C15 19 20 12 20 4z"/><path d="M5 19c4-1 7-4 9-8"/></svg>
+      </div>
+      <h3>Featherweight fees</h3>
+      <p>Predictable, fractions-of-a-cent transactions so builders and users never sweat the gas.</p>
+    </div>
+    <div class="card">
+      <div class="ico">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      </div>
+      <h3>Built to scale</h3>
+      <p>Parallel execution and light clients designed to grow with the whole world on board.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Atlas Chain — holding up the world.</span>
+    <span><a href="#">Docs</a> · <a href="#">GitHub</a> · <a href="#">Community</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
