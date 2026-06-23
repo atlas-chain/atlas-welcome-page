@@ -1,0 +1,8 @@
+services:
+  welcome:
+    build: .
+    image: atlas-welcome-page
+    container_name: atlas-welcome-page
+    ports:
+      - "8080:80"
+    restart: unless-stopped
