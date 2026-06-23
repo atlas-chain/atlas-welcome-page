@@ -1,22 +1,17 @@
-# Atlas Chain — welcome page
+# arkiv — experimental implementation
 
-A small, self-contained welcome page for **Atlas Chain**, featuring our mascot: a little robot
-balancing the Earth on its head, Atlas-style.
+An unofficial, experimental implementation of [Arkiv](https://arkiv.network) — a universal
+data layer for Ethereum that treats data as a first-class citizen.
+
+Pre-alpha. A personal sandbox for exploring the protocol. Expect breaking changes. Not
+affiliated with the official Arkiv project or the Golem ecosystem.
 
 ## What's here
 
-- `index.html` — the whole page. Inline CSS and an inline animated SVG mascot. No build step, no
-  dependencies, no network calls. Open it in any browser.
-
-## Mascot
-
-The Earth spins, the robot sways to keep its balance, its eyes blink, the antennae glow, and the
-chest battery charges. Motion respects `prefers-reduced-motion`, so it sits still for anyone who
-asks the OS to reduce animation.
+- `index.html` — a single static landing page. Inline CSS and an inline animated SVG mascot.
+  Fonts (Inter, IBM Plex Mono) load from Google Fonts; everything else is self-contained.
 
 ## Run locally
-
-Just open the file:
 
 ```
 start index.html      # Windows
