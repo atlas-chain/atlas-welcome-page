@@ -1,10 +1,10 @@
 # Atlas Chain — experimental implementation
 
-An unofficial, experimental implementation of [Arkiv](https://arkiv.network) — a universal
-data layer for Ethereum that treats data as a first-class citizen.
+An experimental implementation of [Arkiv](https://arkiv.network) — a universal data layer
+for Ethereum that treats data as a first-class citizen.
 
-Pre-alpha. A personal sandbox for exploring the protocol. Expect breaking changes. Not
-affiliated with the official Arkiv project or the Golem ecosystem.
+A developer sandbox for prototyping a different architecture, kept separate from the main
+Arkiv codebase while the ideas take shape. Pre-alpha; expect breaking changes.
 
 ## What's here
 
