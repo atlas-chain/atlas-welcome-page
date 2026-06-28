@@ -67,6 +67,15 @@
   .links a:hover { border-color: var(--blue); color: var(--blue); }
   .links .soon { color: var(--muted); background: transparent; border: 1px dashed var(--line);
     border-radius: 8px; padding: 9px 14px; cursor: default; }
+  .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .service-card { min-width: 0; display: grid; gap: 5px; padding: 13px 14px;
+    text-decoration: none; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; }
+  .service-card:hover { border-color: var(--blue); }
+  .service-card strong { font-weight: 600; line-height: 1.25; }
+  .service-card span { font-family: var(--mono); color: var(--muted); font-size: 12px;
+    line-height: 1.45; overflow-wrap: anywhere; }
+  .service-card:hover strong { color: var(--blue); }
 
   footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line);
     font-family: var(--mono); font-size: 12px; color: var(--muted); }
@@ -86,6 +95,7 @@
   .batt { transform-box: fill-box; transform-origin: center; animation: beat 1.6s ease-in-out infinite; }
   .bar { animation: charge 1.6s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  @media (max-width: 620px) { .service-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -181,10 +191,31 @@
     </div>
 
     <p class="grouplabel">[ services ]</p>
-    <div class="links">
-      <a href="https://scanner.atlas.arkiv-global.net/">[ scanner ]</a>
-      <a href="https://payload.atlas.arkiv-global.net/">[ payload ]</a>
-      <span class="soon">[ faucet ] · soon</span>
+    <div class="service-grid">
+      <a class="service-card" href="https://monitor.atlas.arkiv-global.net/">
+        <strong>[ monitor ]</strong>
+        <span>live stack status and service health</span>
+      </a>
+      <a class="service-card" href="https://scanner.atlas.arkiv-global.net/">
+        <strong>[ scanner ]</strong>
+        <span>blocks, transactions, and chain activity</span>
+      </a>
+      <a class="service-card" href="https://rpc.atlas.arkiv-global.net/">
+        <strong>[ rpc ]</strong>
+        <span>public Atlas JSON-RPC endpoint</span>
+      </a>
+      <a class="service-card" href="https://payload.atlas.arkiv-global.net/">
+        <strong>[ payload provider ]</strong>
+        <span>payload storage and signed receipts</span>
+      </a>
+      <a class="service-card" href="https://decoder.atlas.arkiv-global.net/">
+        <strong>[ decoder ]</strong>
+        <span>decode Arkiv entity transactions</span>
+      </a>
+      <a class="service-card" href="https://faucet.atlas.arkiv-global.net/">
+        <strong>[ faucet ]</strong>
+        <span>request native test funds</span>
+      </a>
     </div>
 
     <p class="grouplabel" style="margin-top:22px">[ links ]</p>
